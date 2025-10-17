@@ -1,0 +1,95 @@
+/*
+Project: Huffman Compression (Demo)
+Language: C++17
+Concepts: priority_queue, tree, map, file I/O (basic demo)
+
+Description:
+- Build Huffman codes for an input string interactively
+- Show codes and encoded bitstring length
+- Demonstration version (not full binary-file I/O) but easy to extend
+
+Compile:
+    g++ -std=c++17 huffman_demo.cpp -o huffman_demo
+
+Run:
+    ./huffman_demo
+*/
+
+#include <iostream>
+#include <queue>
+#include <map>
+#include <memory>
+#include <string>
+using namespace std;
+
+struct Node
+{
+    char ch;
+    int freq;
+    shared_ptr<Node> left, right;
+    Node(char c, int f) : ch(c), freq(f) {}
+    Node(shared_ptr<Node> l, shared_ptr<Node> r) : ch('\0'), freq(l->freq + r->freq), left(l), right(r) {}
+};
+
+struct Cmp
+{
+    bool operator()(shared_ptr<Node> a, shared_ptr<Node> b) const { return a->freq > b->freq; }
+};
+
+void buildCodes(shared_ptr<Node> root, const string &code, map<char, string> &out)
+{
+    if (!root)
+        return;
+    if (!root->left && !root->right)
+        out[root->ch] = code;
+    buildCodes(root->left, code + "0", out);
+    buildCodes(root->right, code + "1", out);
+}
+
+int main()
+{
+    cout << "=== Huffman Compression Demo ===\n";
+    cout << "Enter text to encode (single line):\n";
+    string s;
+    getline(cin, s);
+    if (s.empty())
+    {
+        getline(cin, s);
+    } // handle previous newline
+
+    map<char, int> freq;
+    for (char c : s)
+        freq[c]++;
+
+    priority_queue<shared_ptr<Node>, vector<shared_ptr<Node>>, Cmp> pq;
+    for (auto &p : freq)
+        pq.push(make_shared<Node>(p.first, p.second));
+    if (pq.empty())
+    {
+        cout << "No input.\n";
+        return 0;
+    }
+    while (pq.size() > 1)
+    {
+        auto a = pq.top();
+        pq.pop();
+        auto b = pq.top();
+        pq.pop();
+        pq.push(make_shared<Node>(a, b));
+    }
+    auto root = pq.top();
+    map<char, string> codes;
+    buildCodes(root, "", codes);
+
+    cout << "Huffman Codes:\n";
+    for (auto &p : codes)
+        cout << p.first << " : " << p.second << "\n";
+
+    string encoded = "";
+    for (char c : s)
+        encoded += codes[c];
+    cout << "Original bits: " << s.size() * 8 << ", Encoded bits: " << encoded.size() << "\n";
+    cout << "Encoded (first 200 bits): " << encoded.substr(0, 200) << "\n";
+    cout << "Demo complete. To extend: write binary output, implement decoder using tree.\n";
+    return 0;
+}
