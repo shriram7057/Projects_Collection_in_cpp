@@ -58,30 +58,15 @@ g++ filename.cpp -o output
   ⭐ If you find these projects useful, consider giving the repository a star!
 </p>
 
-🤝 Let's Connect!</h2>
- 
-<a href="www.linkedin.com/in/shriram-lahane-12b692385">
-    <img src="https://github.com/shriram7057/shriram7057/blob/main/linkedin%20logo%20icon.jpeg?raw=true" width="70">
-  </a>
- <a href="https://github.com/shriram7057">
-    <img src="https://github.com/shriram7057/shriram7057/blob/main/GitHub%20icon.jpeg?raw=true"width="80">
-  </a>
+## 📣 Connect with Me
+<div align="center">
 
-  <a href="https://instagram.com/pvy.shree_01/">
-    <img src="https://github.com/shriram7057/shriram7057/blob/main/Insta%20Logo.jpeg?raw=true" width="70">
-  </a>
-
-  <a href="mailto:lahaneshriram2@gmail.com">
-    <img src="https://github.com/shriram7057/shriram7057/blob/main/Mail%20icon.jpeg?raw=true" width="70">
-  </a>
-
-  <a href="https://www.geeksforgeeks.org/profile/shriram01">
-    <img src="https://github.com/shriram7057/shriram7057/blob/main/GFG%203d%20logo.png?raw=true" width="120">
-  </a>
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shriram7057)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shriram-lahane/)
+[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/shriram_lahane/)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/heyy_shree_01/)
+[![GeeksforGeeks](https://img.shields.io/badge/GeeksforGeeks-0F9D58?style=for-the-badge&logo=geeksforgeeks&logoColor=white)](https://www.geeksforgeeks.org/user/lahaneshr7f7/)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:lahaneshriram2@gmail.com)
 
 </div>
-<br></br>
-### ⭐ Thanks for visiting!
-**Keep Learning | 
-Keep Coding | 
-Keep Building** 🚀  
+
